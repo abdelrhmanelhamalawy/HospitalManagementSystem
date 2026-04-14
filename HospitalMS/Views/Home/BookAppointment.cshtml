@@ -1,0 +1,78 @@
+﻿@model List<Doctors>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="container mt-5 pt-5">
+    <form asp-action="BookAppointment" method="get" class="p-4">
+        <div class="row g-2 align-items-center">
+            <div class="col-md-4">
+                <input type="text" class="form-control border-0 py-2" placeholder="Search by name" name="Name" value="@ViewBag.DoctorName">
+            </div>
+
+            <div class="col-md-4">
+                <input type="text" class="form-control border-0 py-2" placeholder="Search by specialization" name="Specialization" value="@ViewBag.DoctorSpecialization">
+            </div>
+
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold" style="background-color: black; border: none;">
+                    Filter
+                </button>
+            </div>
+
+            <div class="col-md-2">
+                <a asp-action="BookAppointment" class="btn btn-secondary w-100 py-2 fw-bold" style="background-color: black; border: none;">
+                    Reset
+                </a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<section class="pt-5 pb-5">
+    <div class="container px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+            @foreach (var item in Model)
+            {
+                <div class="col mb-5">
+                    <div class="card h-100">
+                        <img class="card-img-top" src="~/images/@item.Img" alt="..." />
+                        <div class="card-body p-4">
+                            <div class="text-center">
+                                <h5 class="fw-bolder">@item.Name</h5>
+                                <h6>@item.Specialization</h6>
+                            </div>
+                        </div>
+                        <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                            <div class="text-center">
+                                <a asp-action="MakeAppointments"
+                                   asp-controller="Home"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-outline-dark mt-auto">
+                                    Make Appointment
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <nav aria-label="Page navigation example" class="mt-5">
+            <ul class="pagination d-flex justify-content-center ">
+                <li class="page-item @(ViewBag.currentpage == 1 ? "disabled" : "")">
+                    <a class="page-link" href="/Home/BookAppointment?Page=@(ViewBag.currentpage - 1)">Previous</a>
+                </li>
+                @for (int i = 1; i <= ViewBag.Totalpages; i++)
+                {
+                    <li class="page-item @(i == ViewBag.currentpage ? "active" : "")">
+                        <a class="page-link" href="/Home/BookAppointment?Page=@i">@i</a>
+                    </li>
+                }
+                <li class="page-item @(ViewBag.currentpage == ViewBag.Totalpages ? "disabled" : "")">
+                    <a class="page-link" href="/Home/BookAppointment?Page=@(ViewBag.currentpage + 1)">Next</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</section>

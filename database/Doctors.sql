@@ -1,0 +1,9 @@
+insert into Doctors ( Name, Specialization, Img) values ( 'Dr Ali Ahmed', 'Cardiology', 'doctor1');
+insert into Doctors ( Name, Specialization, Img) values ( 'Dr  Sayed Ali', 'Dermatology', 'doctor2');
+insert into Doctors ( Name, Specialization, Img) values ( 'Dr Omar Ali', 'Pediatrics', 'doctor3');
+insert into Doctors ( Name, Specialization, Img) values ( 'Dr  Ahmed Omar', 'Neurology', 'doctor4');
+insert into Doctors ( Name, Specialization, Img) values ( 'Dr Hossam Taha', 'Orthopedics', 'doctor5');
+insert into Doctors ( Name, Specialization, Img) values ( 'Dr Mohsen Alaa', 'Oncology', 'doctor6');
+insert into Doctors ( Name, Specialization, Img) values ( 'Dr Ali Ahmed', 'Dentist', 'doctor1');
+insert into Doctors ( Name, Specialization, Img) values ( 'Dr  Sayed Ali', 'Cardiology', 'doctor2');
+insert into Doctors ( Name, Specialization, Img) values ( 'Dr Omar Ali', 'Dermatology', 'doctor3');

@@ -1,0 +1,117 @@
+﻿@model Doctors
+<style>
+    select.form-control {
+        color: #888; 
+    }
+
+        select.form-control option[disabled] {
+            color: #888; 
+        }
+
+    
+    select:invalid {
+        color: #888;
+    }
+</style>
+
+<!-- Flatpickr CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<div class="main-container">
+    <div class="appointment-card">
+        @if (ViewBag.ErrorMessage != null)
+        {
+            <div class="alert alert-danger">
+                @ViewBag.ErrorMessage
+            </div>
+        }
+        <h2>
+            Make Appointment with Doctor <br />
+            @Model.Name
+        </h2>
+
+        <form asp-action="Create" method="post">
+            <input type="hidden" name="DoctorId" value="@Model.Id" />
+            <!-- Patient Name -->
+            <div class="form-group">
+               
+
+                <label>Patient Name</label>
+                <input type="text" name="Name" class="form-control" placeholder="Enter Name" required />
+                
+            </div>
+
+            <!-- Date -->
+            <div class="form-group">
+                
+
+                <label>Appointment Date</label>
+                <input type="text" id="dateInput" name="Date" class="form-control" placeholder="Select Date" required />
+            </div>
+
+            <!-- Time (Every 30 min) -->
+            <div class="form-group">
+                <label>Appointment Time</label>
+
+                <select name="Time" class="form-control" required>
+
+                    <!-- Placeholder -->
+                    <option value="" selected disabled >
+                        Select Time
+                    </option>
+
+                    @for (int h = 9; h <= 17; h++)
+                    {
+                        var hour12 = h % 12;
+                        if (hour12 == 0) hour12 = 12;
+
+                        var ampm = h < 12 ? "AM" : "PM";
+
+                        <option value="@($"{hour12}:00 {ampm}")">
+                            @($"{hour12}:00 {ampm}")
+                        </option>
+
+                        <option value="@($"{hour12}:30 {ampm}")">
+                            @($"{hour12}:30 {ampm}")
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <button type="submit" class="save-btn">
+                Save Appointment
+            </button>
+
+        </form>
+    </div>
+</div>
+
+<!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        flatpickr("#dateInput", {
+            dateFormat: "Y-m-d",
+            minDate: "today", // يمنع اختيار تواريخ قديمة
+            disable: [
+                function(date) {
+                    // تعطيل يوم الجمعة (5) والسبت (6)
+                    return (date.getDay() === 5 || date.getDay() === 6);
+                }
+            ],
+            locale: {
+                firstDayOfWeek: 0 // يبدأ الأسبوع من الأحد
+            },
+            onDayCreate: function(dObj, dStr, fp, dayElem) {
+                const day = dayElem.dateObj.getDay();
+                // تلوين أيام العطلة باللون الأحمر الخفيف لتمييزها
+                if (day === 5 || day === 6) {
+                    dayElem.style.backgroundColor = "#ffcccc";
+                    dayElem.style.color = "#a00000";
+                    dayElem.title = "Weekend"; // تظهر كلمة Weekend عند الوقوف بالماوس
+                }
+            }
+        });
+    });
+</script>

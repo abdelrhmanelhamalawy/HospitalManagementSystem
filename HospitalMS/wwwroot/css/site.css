@@ -1,0 +1,202 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+    background-image: url('/images/cover2 .jpg');
+    background-size: cover; 
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed; 
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+.navbar {
+    background-color: rgba(0, 0, 0, 0.3) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 15px 0;
+    color: white;
+    position: fixed;
+    width: 100%;
+    top: 0;
+}
+footer {
+    position: fixed;
+    bottom: 0;
+    padding: 5px 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3) !important;
+}
+.welcome-wrapper {
+    height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.welcome-box {
+    background-color: rgba(0, 0, 0, 0.3);
+    color: white;
+    text-align: center;
+    padding: 70px 90px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: 800px;
+}
+
+    
+    .welcome-box h1 {
+        font-size: 42px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+  
+    .welcome-box p {
+        font-size: 18px;
+        opacity: 0.9;
+        line-height: 1.6;
+    }
+.pagination .page-link {
+    color: black;
+}
+
+.pagination .active .page-link {
+    background-color: black;
+    border-color: black;
+    color: white;
+}
+
+.pagination .disabled .page-link {
+    color: #999;
+}
+/* الخلفية اللي ورا المربع */
+.main-container {
+    background-image: url('your-image.jpg'); /* حط هنا مسار الصورة الزرقاء */
+    background-size: cover;
+    height: 100vh; /* طول الشاشة بالكامل */
+    display: flex;
+    justify-content: center; /* توسيط أفقي */
+    align-items: center;     /* توسيط رأسي */
+}
+
+/* تنسيق المربع الأبيض نفسه */
+.appointment-card {
+    background-color: white;
+    padding: 40px;
+    border-radius: 8px; /* عشان الحواف تبقى ناعمة */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* الضل الخفيف اللي تحت المربع */
+    width: 100%;
+    max-width: 600px; /* أقصى عرض للمربع */
+    text-align: left;
+}
+
+/* تنسيق العناوين والمدخلات */
+.appointment-card h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #666;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* زر الحفظ الأخضر */
+.save-btn {
+    background-color: #1a8754; /* نفس اللون الأخضر في الصورة */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: block;
+    margin: 20px auto 0; /* لتوسيط الزرار */
+    font-size: 16px;
+}
+/* الخلفية الأساسية للصورة */
+.main-container {
+    background: url('your-background-image.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* الكارت الشفاف (Glassmorphism) */
+.glass-card {
+    background: rgba(255, 255, 255, 0.15); /* لون أبيض شفاف جداً */
+    backdrop-filter: blur(10px); /* تأثير التغبيش */
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 40px;
+    width: 90%;
+    max-width: 1100px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* تنسيق الجدول */
+.custom-table {
+    background: white; /* الجدول نفسه لونه أبيض زي الصورة */
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+    .custom-table thead {
+        background-color: #f8f9fa;
+    }
+
+    .custom-table th, .custom-table td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+    }
+
+.title {
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 20px;
+}

@@ -1,0 +1,32 @@
+﻿@model List<Appoinments>
+<div class="main-container">
+    <div class="glass-card">
+        <h2 class="title">All Appointments</h2>
+        <div class="table-responsive">
+            <table class="table custom-table">
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Specialization</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                @foreach(var item in Model)
+                {
+                    <tbody>
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>@item.doctors.Name</td>
+                            <td>@item.doctors.Specialization</td>
+                            <td>@item.Date</td>
+                            <td>@item.Time</td>
+                        </tr>
+                    </tbody>
+                }
+                
+            </table>
+        </div>
+    </div>
+</div>
